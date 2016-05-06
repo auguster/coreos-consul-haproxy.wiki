@@ -5,7 +5,7 @@ The cloud-config file contains all the configuration to add a new node to your c
 The beginning of the file sets the hostname and ssh key
 
 ## Etcd setting
-Declare the configuration of the etcd cluster. I prefer to use DNS discovery as it has a more permanent and controlable aspect than `etcd Discovery` while being more maintenable than `static discovery`.
+Declare the configuration of the etcd cluster. I prefer to use DNS discovery as it has a more permanent and controlable aspect than `etcd Discovery` while being more maintenable than `static discovery`. More about this subject can be found in the [official documentation](https://coreos.com/etcd/docs/latest/clustering.html)
 
 ## Units
 This declares all the services to run at startup
@@ -28,7 +28,7 @@ If it cannot reach it, it will try again.
 
 ### registrator.service
 Automatically register/deregister docker services as they come and go.
-Use `-e SERVICE_NAME=` and `-e SERVICE_TAGS=` on your `docker run` to tell haproxy how to serve your services. If no `SERVICE_TAGS` is provided, the service will be available on all domains reaching haproxy.
+Use `-e SERVICE_NAME=` and `-e SERVICE_TAGS=` on your `docker run` to tell haproxy how to serve your services. If no `SERVICE_TAGS` is provided, the service will be available on all domains reaching haproxy. You can find more about the registrator on the [official documentation](http://gliderlabs.com/registrator/latest/user/services/).
 
 For example, this:
 ```
@@ -37,5 +37,5 @@ docker run --name webserver -p 80 -e SERVICE_80_NAME=www -e SERVICE_TAGS=example
 Will make the web-server reacheable from querying `www.example.com`. The underscore in `SERVICE_TAGS=example_com` is just a hack done for compatibility reason. You can serve the same service on multiple domain by listing them: `SERVICE_TAGS=example_com,example_net`.
 
 ### haproxy.service
-Uses consul's data to serve every service as a subdomain on port 80 or 443. It uses a provided `consul.tmpl` to allow for multi-domain support.
+Uses consul's data to serve every service as a subdomain on port 80 or 443. It is based on [haproxy-consul](https://github.com/CiscoCloud/haproxy-consul) but it uses here another `consul.tmpl` to allow for multi-domain support.
 If you don't want haproxy to act as an SSL termination just remove or comment out `bind *:443 ssl crt /certs/` ([L16 of consul.tmpl](consul.tmpl#L16))
