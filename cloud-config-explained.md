@@ -38,4 +38,4 @@ Will make the web-server reacheable from querying `www.example.com`. The undersc
 
 ### haproxy.service
 Uses consul's data to serve every service as a subdomain on port 80 or 443. It is based on [haproxy-consul](https://github.com/CiscoCloud/haproxy-consul) but it uses here another `consul.tmpl` to allow for multi-domain support.
-If you don't want haproxy to act as an SSL termination just remove or comment out `bind *:443 ssl crt /certs/` ([L16 of consul.tmpl](consul.tmpl#L16))
+If you don't want haproxy to act as an SSL termination just remove or comment out `bind *:443 ssl crt /certs/` (L16 of consul.tmpl)
